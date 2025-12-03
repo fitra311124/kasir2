@@ -1,0 +1,106 @@
+/* --- Gaya untuk Halaman Riwayat --- */
+
+.history-page {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.history-page h1 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden; /* Membuat sudut tabel melengkung */
+}
+
+.history-table thead {
+    background-color: #f8f9fa;
+}
+
+.history-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e9ecef;
+    color: #333;
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+    background-color: #f8f9fa; /* Efek hover pada baris */
+}
+
+.btn-detail {
+    text-decoration: none;
+    background-color: #007bff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.btn-detail:hover {
+    background-color: #0056b3;
+}
+
+/* --- Gaya untuk Paginasi --- */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 5px; /* Jarak antar link */
+}
+
+.pagination a, .pagination span {
+    padding: 8px 16px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    color: #007bff;
+    border-radius: 5px;
+    transition: all 0.2s;
+}
+
+.pagination a:hover {
+    background-color: #e2e6ea;
+    border-color: #adb5bd;
+}
+
+.pagination .active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    font-weight: bold;
+}
+
+.pagination .disabled {
+    color: #6c757d;
+    background-color: #e9ecef;
+    border-color: #ddd;
+    cursor: not-allowed;
+}
+
+.page-info {
+    text-align: center;
+    margin-top: 1rem;
+    color: #6c757d;
+    font-size: 0.9em;
+}

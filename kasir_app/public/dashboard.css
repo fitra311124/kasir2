@@ -1,0 +1,144 @@
+/* public/dashboard.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding-bottom: 5px;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links a.active {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+}
+
+/* --- Dashboard Container --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.stats-section {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-section {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+.transactions-section {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+
+/* --- Card Components --- */
+.stat-card, .chart-section, .transactions-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.stat-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: #777;
+    margin: 0 0 10px 0;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #007bff;
+    margin: 0;
+}
+
+.chart-section h2, .transactions-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* --- Table --- */
+.transactions-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.transactions-section th, .transactions-section td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.transactions-section th {
+    font-weight: 600;
+    color: #495057;
+}
+
+.transactions-section tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    .stats-section, .chart-section, .transactions-section {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .stats-section {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}

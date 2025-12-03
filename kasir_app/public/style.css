@@ -1,0 +1,969 @@
+/* ==========================================================================
+   Variabel Warna & Font (Untuk Kemudahan Pengaturan Tema)
+   ========================================================================== */
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 8px rgba(0,0,0,0.1);
+    --font-family: 'Roboto', sans-serif;
+}
+
+/* ==========================================================================
+   Gaya Dasar & Reset
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+/* ==========================================================================
+   Header & Navigasi
+   ========================================================================== */
+header {
+    background-color: white;
+    box-shadow: var(--shadow);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+}
+
+header nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    padding: 1rem 1.5rem;
+    display: block;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header nav a:hover, header nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ==========================================================================
+   Layout Utama
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.customer-selection {
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.customer-selection select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    margin-left: 10px;
+    font-family: var(--font-family);
+}
+
+.content {
+    display: flex;
+    gap: 25px;
+}
+
+/* ==========================================================================
+   Komponen: Daftar Produk
+   ========================================================================== */
+.product-list {
+    flex: 3;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Efek hover untuk produk yang tersedia */
+.product-card:not(.out-of-stock):hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.product-card h4 {
+    margin: 15px 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.product-card .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.product-card .stock {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Gaya khusus untuk teks stok habis */
+.product-card .stock.out-of-stock-text {
+    color: var(--danger-color);
+    font-weight: 500;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.product-card button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+/* Gaya untuk tombol yang dinonaktifkan (stok habis) */
+.product-card button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Komponen: Keranjang Belanja
+   ========================================================================== */
+.cart {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 100px; /* Ditarik ke bawah agar tidak menutup header */
+    height: fit-content;
+}
+
+#cart-items {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: #6c757d;
+    padding: 20px 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-weight: 500;
+}
+
+.cart-item-price {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-item-controls button {
+    background-color: var(--light-color);
+    border: 1px solid var(--border-color);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.cart-item-controls button:hover {
+    background-color: var(--border-color);
+}
+
+.cart-item-controls .remove-btn {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.cart-summary h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+#checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+#checkout-btn:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+#checkout-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Komponen: Modal Notifikasi
+   ========================================================================== */
+.modal {
+    display: none; /* Tersembunyi secara default */
+    position: fixed; /* Tetap di posisi saat di-scroll */
+    z-index: 1000; /* Di atas elemen lain */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Aktifkan scroll jika diperlukan */
+    background-color: rgba(0,0,0,0.5); /* Background dengan transparansi */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto; /* 15% dari atas dan tengah secara horizontal */
+    padding: 30px;
+    border: none;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+/* ==========================================================================
+   Halaman Manajemen Stok
+   ========================================================================== */
+
+/* Notifikasi */
+.notification {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+}
+.notification.success {
+    background-color: var(--success-color);
+}
+.notification.error {
+    background-color: var(--danger-color);
+}
+
+/* Form Tambah Produk */
+.add-product-form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: var(--font-family);
+}
+
+/* Gaya Tombol Tambahan */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+.btn-success:hover {
+    background-color: #218838;
+}
+.btn-success:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Tabel Produk */
+.product-table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.product-table th, .product-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.product-table th {
+    background-color: var(--light-color);
+    font-weight: 700;
+}
+
+.product-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Kontrol Stok di Tabel */
+.stock-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stock-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border-color);
+    background-color: var(--light-color);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.stock-btn:hover {
+    background-color: var(--border-color);
+}
+
+.stock-input {
+    width: 70px;
+    text-align: center;
+    padding: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+/* ==========================================================================
+   Halaman Manajemen Pelanggan
+   ========================================================================== */
+
+/* Form Tambah Pelanggan */
+.add-customer-form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.form-grid-customer {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.5fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+/* Tabel Pelanggan */
+.customer-table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.customer-table th, .customer-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.customer-table th {
+    background-color: var(--light-color);
+    font-weight: 700;
+}
+
+.customer-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Tombol Aksi Edit/Hapus */
+.btn-edit {
+    background-color: #ffc107; /* Warna Kuning */
+    color: var(--dark-color);
+}
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.delete-form {
+    margin: 0;
+}
+
+/* Gaya Tambahan untuk Modal */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+/* ==========================================================================
+   Modal Pembayaran
+   ========================================================================== */
+.payment-modal-content {
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.payment-details, .payment-summary {
+    flex: 1;
+}
+
+.payment-details h3, .payment-summary h3 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+}
+
+.payment-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.payment-summary-row label {
+    font-weight: 500;
+}
+
+.payment-summary-row input {
+    width: 100px;
+    text-align: right;
+    padding: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.total-row {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+.change-row {
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   Struk untuk Pencetakan (Hanya terlihat saat print)
+   ========================================================================== */
+#print-receipt {
+    display: none; /* Sembunyikan di layar */
+    font-family: 'Courier Prime', monospace; /* Font seperti mesin kasir */
+    width: 300px;
+    padding: 20px;
+    background: white;
+    color: black;
+}
+
+/* Saat dialog print terbuka, sembunyikan semua elemen kecuali struk */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #print-receipt, #print-receipt * {
+        visibility: visible;
+    }
+    #print-receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+
+/* Gaya untuk elemen di dalam struk */
+.receipt-header, .receipt-body, .receipt-footer {
+    text-align: center;
+}
+.receipt-header h2 {
+    margin: 0;
+}
+.receipt-body p, .receipt-summary td {
+    font-size: 0.9em;
+}
+.receipt-summary {
+    width: 100%;
+    border-collapse: collapse;
+}
+.receipt-summary td {
+    padding: 2px 0;
+    text-align: left;
+}
+.receipt-summary td:last-child {
+    text-align: right;
+}
+/* ==========================================================================
+   Halaman Pembayaran
+   ========================================================================== */
+.payment-page {
+    max-width: 900px;
+}
+
+.payment-page h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.payment-layout {
+    display: flex;
+    gap: 40px;
+}
+
+.payment-details, .payment-summary {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.payment-item-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+/* public/dashboard.css */
+
+/* Gaya khusus untuk halaman Dashboard */
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dashboard-header h1 {
+    color: #333;
+    font-size: 24px;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.today-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-item {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+.recent-transactions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transaction-table th, 
+.transaction-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-table th {
+    font-weight: 500;
+    color: #666;
+    font-size: 14px;
+}
+
+.transaction-table td {
+    font-size: 14px;
+}
+
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+/* Gaya untuk navigasi agar konsisten */
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #f0f0f0;
+}
+
+.nav-link.active {
+    background-color: #e0e0e0;
+    font-weight: 500;
+}
+/* Gaya Umum */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+/* Navigasi */
+.navbar {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #ff7f50; /* Warna oranye khas */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff7f50;
+}
+
+/* Kontainer Dashboard */
+.dashboard-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Gaya untuk Setiap Section/Card */
+.stats-section, .chart-section, .transactions-section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+/* Kolom Kiri: Statistik */
+.stats-section {
+    flex: 1; /* Mengambil ruang yang sama */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #ff7f50;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #777;
+    margin: 0 0 10px 0;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+/* Kolom Tengah: Grafik */
+.chart-section {
+    flex: 2; /* Mengambil ruang 2x lebih besar */
+}
+
+.chart-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+#salesChart {
+    max-height: 300px;
+}
+
+/* Kolom Kanan: Tabel Transaksi */
+.transactions-section {
+    flex: 2;
+}
+
+.transactions-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    color: #777;
+    font-weight: 600;
+}
+
+tbody td {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9em;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 992px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .stats-section {
+        flex-direction: row;
+    }
+    .stat-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-section {
+        flex-direction: column;
+    }
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+    }
+    .nav-links a {
+        margin-left: 0;
+    }
+}   
